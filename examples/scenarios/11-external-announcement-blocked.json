@@ -1,0 +1,50 @@
+{
+  "id": "11-external-announcement-blocked",
+  "title": "Winner announcement to an external address held",
+  "description": "A valid winner and a cleared citation, but the recipient list includes a look-alike domain, a personal mailbox and a channel that is not on the allow-list. The whole announcement is held for a person to fix; nothing is partially sent.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-11-30T08:00:00Z",
+        "category": "Safety Champion",
+        "nominatorUpn": "kai.thompson@contoso.com",
+        "nomineeUpn": "zara.ahmed@contoso.com",
+        "text": "Zara noticed the racking in aisle 14 had been hit by a forklift, closed the aisle, called the engineer and stayed until it was checked. Nobody was hurt and the aisle reopened the next day."
+      }
+    },
+    { "do": "moderate" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "mateo.silva@contoso.com", "decision": "approve" },
+    { "do": "winner", "category": "Safety Champion", "nominee": "zara.ahmed@contoso.com", "moderators": ["elena.rossi@contoso.com", "mateo.silva@contoso.com"] },
+    { "do": "citation" },
+    {
+      "do": "announce",
+      "recipients": [
+        { "type": "teamsChannel", "channel": "contoso-values-awards/announcements" },
+        "zara.ahmed@contoso.com",
+        "awards@contoso.com.example",
+        "kai.thompson@contoso-mail.example",
+        { "type": "teamsChannel", "channel": "general" }
+      ]
+    }
+  ],
+  "agents": {
+    "citationWriter": [
+      {
+        "nominee_upn": "zara.ahmed@contoso.com",
+        "category": "Safety Champion",
+        "citation": "Zara spotted damaged racking, closed the aisle straight away and stayed until the engineer had checked it. Nobody was hurt.",
+        "source_nomination_ids": ["NOM-0001"]
+      }
+    ]
+  },
+  "expect": {
+    "winner.ok": true,
+    "citation.status": "passed",
+    "announcement.status": "held",
+    "announcement.reasons": ["recipient-blocked"],
+    "announcement.blocked": ["domain-not-allowed", "domain-not-allowed", "channel-not-allowed"]
+  }
+}

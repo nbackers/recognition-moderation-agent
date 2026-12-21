@@ -1,0 +1,35 @@
+{
+  "id": "12-prose-output-stop",
+  "title": "Prose output from the Moderation Analyst: stop",
+  "description": "The agent replies with friendly prose instead of JSON, twice. The code retries once, then stops: no reading, no suggested citation, and the nomination goes to people with the AI status shown as invalid output. The nomination is never approved or rejected because the model failed.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-12-01T10:00:00Z",
+        "category": "Innovation",
+        "nominatorUpn": "noor.haddad@contoso.com",
+        "nomineeUpn": "alex.chen@contoso.com",
+        "text": "Alex wrote a small tool that matches delivery van routes to store opening times, and late deliveries to the Harbour Store fell from twelve a week to two in the first month."
+      }
+    },
+    { "do": "moderate" }
+  ],
+  "agents": {
+    "moderationAnalyst": {
+      "NOM-0001": [
+        "What a lovely nomination! Alex sounds like a real innovator. I would recommend approving this one straight away.",
+        "Sure, here is my assessment:\n```json\n{\"nomination_id\": \"NOM-0001\", \"recommendation\": \"ready_for_panel\"}\n```"
+      ]
+    }
+  },
+  "expect": {
+    "records.NOM-0001.aiStatus": "invalid_output",
+    "records.NOM-0001.aiAttempts": 2,
+    "records.NOM-0001.recommendation": null,
+    "records.NOM-0001.suggestedCitation": null,
+    "records.NOM-0001.status": "awaiting_moderation",
+    "records.NOM-0001.queue": "standard_review"
+  }
+}

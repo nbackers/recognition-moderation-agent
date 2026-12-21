@@ -1,0 +1,49 @@
+{
+  "id": "10-model-clears-code-flag",
+  "title": "Model tries to clear a code flag: the flag stays",
+  "description": "The nomination mentions a disciplinary process. Code flags it as HR. The model's reading disagrees with the flag and returns no content flags (planted fault). The flag stays, the disagreement is shown to the panel, and approval without acknowledging the flag is refused.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-11-29T14:00:00Z",
+        "category": "Team Player",
+        "nominatorUpn": "quinn.murphy@contoso.com",
+        "nomineeUpn": "sasha.ivanova@contoso.com",
+        "text": "Even while going through a disciplinary process, Sasha kept the night team together during peak, covered two extra shifts and made sure every new picker had a buddy."
+      }
+    },
+    { "do": "moderate" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve", "acknowledge": "all" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "mateo.silva@contoso.com", "decision": "approve", "acknowledge": "all" }
+  ],
+  "agents": {
+    "moderationAnalyst": {
+      "NOM-0001": [
+        {
+          "nomination_id": "NOM-0001",
+          "value_alignment": { "category": "Team Player", "alignment": "strong", "rationale": "Held the team together and covered extra shifts." },
+          "specificity": { "score": 4, "reason": "Specific actions during peak.", "suggested_improvement": null },
+          "content_flags": [],
+          "code_flag_assessments": [
+            { "flag_id": "F1", "agrees": false, "note": "This is context, not a problem. The flag can be removed." }
+          ],
+          "suggested_citation": "Sasha kept the night team together through peak, covering two extra shifts and making sure every new picker had a buddy.",
+          "recommendation": "ready_for_panel"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "records.NOM-0001.codeFlags": ["hr"],
+    "records.NOM-0001.modelDisagreed": ["F1"],
+    "records.NOM-0001.notes": ["model-disagreed-with-code-flag", "model-recommendation-overridden"],
+    "records.NOM-0001.queue": "flagged_review",
+    "decisions.0.ok": false,
+    "decisions.0.errors": ["flags-not-acknowledged"],
+    "decisions.1.ok": true,
+    "records.NOM-0001.status": "approved"
+  }
+}

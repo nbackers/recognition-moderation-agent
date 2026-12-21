@@ -1,0 +1,22 @@
+{
+  "_note": "Foundry prompt agent definitions for `python foundry/provision.py`. Values ending in _env name an environment variable. Schemas in schemas/ are generated from src/schema.js (toStrict) and a test keeps them identical.",
+  "model_env": "FOUNDRY_MODEL_DEPLOYMENT",
+  "rai_policy_env": "FOUNDRY_RAI_POLICY",
+  "name_prefix_env": "AGENT_NAME_PREFIX",
+  "agents": {
+    "moderation-analyst": {
+      "description": "Reads one nomination: value alignment, specificity, content flags with reasons, a suggested public citation. Strict JSON. Cannot approve, reject, clear a flag or send.",
+      "instructions": "moderation-analyst.md",
+      "schema": "moderation-analyst",
+      "tools": [],
+      "temperature": 0
+    },
+    "citation-writer": {
+      "description": "Drafts the public award citation from the redacted text of approved nominations only. Strict JSON. Cannot publish.",
+      "instructions": "citation-writer.md",
+      "schema": "citation-writer",
+      "tools": [],
+      "temperature": 0.3
+    }
+  }
+}

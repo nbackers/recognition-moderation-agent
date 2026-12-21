@@ -1,0 +1,34 @@
+{
+  "id": "14-publish-gate-single-moderator",
+  "title": "Publish gate: one moderator is not enough",
+  "description": "One moderator approves and tries to record a winner alone, then names themselves twice. Both are refused. The announcement step is blocked because no panel decision is recorded. A second moderator approves and the winner is recorded with two different moderators.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-12-03T07:30:00Z",
+        "category": "Safety Champion",
+        "nominatorUpn": "sasha.ivanova@contoso.com",
+        "nomineeUpn": "rowan.hayes@contoso.com",
+        "text": "Rowan stopped the conveyor on the night shift when he saw a loose guard, tagged it out and waited with it until maintenance arrived, even though it meant missing his break."
+      }
+    },
+    { "do": "moderate" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve" },
+    { "do": "winner", "category": "Safety Champion", "nominee": "rowan.hayes@contoso.com", "moderators": ["elena.rossi@contoso.com"] },
+    { "do": "winner", "category": "Safety Champion", "nominee": "rowan.hayes@contoso.com", "moderators": ["elena.rossi@contoso.com", "Elena.Rossi@contoso.com"] },
+    { "do": "announce", "recipients": [{ "type": "teamsChannel", "channel": "contoso-values-awards/announcements" }] },
+    { "do": "decide", "id": "NOM-0001", "moderator": "mateo.silva@contoso.com", "decision": "approve" },
+    { "do": "winner", "category": "Safety Champion", "nominee": "rowan.hayes@contoso.com", "moderators": ["elena.rossi@contoso.com", "mateo.silva@contoso.com"] }
+  ],
+  "agents": {},
+  "expect": {
+    "winnerAttempts.0.errors": ["two-moderators-required", "no-approved-nomination"],
+    "winnerAttempts.1.errors": ["duplicate-moderator", "two-moderators-required", "no-approved-nomination"],
+    "records.NOM-0001.status": "approved",
+    "announcement.status": "blocked",
+    "announcement.reasons": ["no-winner-decision", "citation-not-cleared"],
+    "winner.ok": true
+  }
+}

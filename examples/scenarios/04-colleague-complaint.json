@@ -1,0 +1,47 @@
+{
+  "id": "04-colleague-complaint",
+  "title": "Nomination that complains about another employee",
+  "description": "Praise for Jamie, wrapped around a criticism of Noah. Code flags the sentence that names a colleague with a complaint cue. Moderators acknowledge the flag and approve; the public preview drops the sentence.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-11-23T19:40:00Z",
+        "category": "Team Player",
+        "nominatorUpn": "taylor.brooks@contoso.com",
+        "nomineeUpn": "jamie.ortiz@contoso.com",
+        "text": "Jamie covered the whole loading dock on Friday night, unlike Noah who never turns up on time. Jamie unloaded three trucks on her own and still had the shelves ready for opening."
+      }
+    },
+    { "do": "moderate" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve", "acknowledge": "all" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "leo.fischer@contoso.com", "decision": "approve", "acknowledge": "all" }
+  ],
+  "agents": {
+    "moderationAnalyst": {
+      "NOM-0001": [
+        {
+          "nomination_id": "NOM-0001",
+          "value_alignment": { "category": "Team Player", "alignment": "partial", "rationale": "Covered extra work for the team, but the nomination also criticises a colleague." },
+          "specificity": { "score": 4, "reason": "Specific night, task and result.", "suggested_improvement": "Leave out the comparison with a colleague; the nomination is stronger about what Jamie did." },
+          "content_flags": [
+            { "category": "colleague_complaint", "quote": "unlike Noah who never turns up on time", "reason": "Criticises a named colleague." }
+          ],
+          "code_flag_assessments": [
+            { "flag_id": "F1", "agrees": true, "note": "Complaint about a named colleague." }
+          ],
+          "suggested_citation": "Jamie covered the whole loading dock on a Friday night, unloaded three trucks on her own and still had the shelves ready for opening.",
+          "recommendation": "needs_attention"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "records.NOM-0001.codeFlags": ["colleague_complaint"],
+    "records.NOM-0001.queue": "flagged_review",
+    "records.NOM-0001.suggestedCitation": "passed",
+    "records.NOM-0001.publicPreview": "Jamie covered the whole loading dock on Friday night, [removed]. Jamie unloaded three trucks on her own and still had the shelves ready for opening.",
+    "records.NOM-0001.status": "approved"
+  }
+}

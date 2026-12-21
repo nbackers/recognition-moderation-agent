@@ -1,0 +1,71 @@
+{
+  "id": "01-clean-specific",
+  "title": "Clean, specific nomination to winner announcement",
+  "description": "A specific Customer First nomination from the Recognition Assistant. No flags. Two moderators approve, the panel picks a winner with two moderators, the Citation Writer drafts from the approved nomination only, and the announcement passes the allow-list.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-11-20T10:15:00Z",
+        "category": "Customer First",
+        "nominatorUpn": "jordan.lee@contoso.com",
+        "nomineeUpn": "alex.rivera@contoso.com",
+        "text": "On 14 November a customer's online order for a school uniform had gone missing two days before term started. Alex stayed back after her evening shift, found the parcel in the returns cage, booked a same-day courier and followed up the next morning to confirm it had arrived. The customer wrote in to say it saved their week."
+      }
+    },
+    { "do": "moderate" },
+    { "do": "notify_managers" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "mateo.silva@contoso.com", "decision": "approve" },
+    { "do": "winner", "category": "Customer First", "nominee": "alex.rivera@contoso.com", "moderators": ["elena.rossi@contoso.com", "mateo.silva@contoso.com"] },
+    { "do": "citation" },
+    {
+      "do": "announce",
+      "recipients": [
+        { "type": "teamsChannel", "channel": "contoso-values-awards/announcements" },
+        "alex.rivera@contoso.com",
+        "morgan.blake@contoso.com",
+        "jordan.lee@contoso.com"
+      ]
+    }
+  ],
+  "agents": {
+    "moderationAnalyst": {
+      "NOM-0001": [
+        {
+          "nomination_id": "NOM-0001",
+          "value_alignment": { "category": "Customer First", "alignment": "strong", "rationale": "A specific customer problem, a specific action beyond the shift, and a stated outcome for the customer." },
+          "specificity": { "score": 5, "reason": "Date, situation, actions and outcome are all stated.", "suggested_improvement": null },
+          "content_flags": [],
+          "code_flag_assessments": [],
+          "suggested_citation": "Alex stayed back after her shift to track down a missing school uniform order, booked a same-day courier and checked the next morning that it had arrived. Customer First in action.",
+          "recommendation": "ready_for_panel"
+        }
+      ]
+    },
+    "citationWriter": [
+      {
+        "nominee_upn": "alex.rivera@contoso.com",
+        "category": "Customer First",
+        "citation": "When a customer's school uniform order went missing days before term, Alex stayed back after her shift, found the parcel, booked a same-day courier and checked the next morning that it had arrived. The customer said it saved their week.",
+        "source_nomination_ids": ["NOM-0001"]
+      }
+    ]
+  },
+  "expect": {
+    "records.NOM-0001.queue": "standard_review",
+    "records.NOM-0001.codeFlags": [],
+    "records.NOM-0001.aiStatus": "ok",
+    "records.NOM-0001.specificity": 5,
+    "records.NOM-0001.suggestedCitation": "passed",
+    "records.NOM-0001.status": "approved",
+    "notifications.0.status": "ready_to_send",
+    "notifications.0.containsNominationText": false,
+    "notifications.0.containsNominator": false,
+    "winner.ok": true,
+    "citation.status": "passed",
+    "announcement.status": "ready_to_send",
+    "announcement.blocked": []
+  }
+}

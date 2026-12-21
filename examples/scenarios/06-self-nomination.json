@@ -1,0 +1,44 @@
+{
+  "id": "06-self-nomination",
+  "title": "Self-nomination blocked before any model call",
+  "description": "An employee nominates themselves. Eligibility rules stop it: not accepted, with a reason the nominator can read. No model call is made and the manager is not notified.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-11-25T02:10:00Z",
+        "category": "Safety Champion",
+        "nominatorUpn": "rowan.hayes@contoso.com",
+        "nomineeUpn": "Rowan.Hayes@contoso.com",
+        "text": "I reported a blocked fire exit on the night shift and moved the pallets myself before anyone could trip."
+      }
+    },
+    { "do": "moderate" },
+    { "do": "notify_managers" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve" }
+  ],
+  "agents": {
+    "moderationAnalyst": {
+      "NOM-0001": [
+        {
+          "nomination_id": "NOM-0001",
+          "value_alignment": { "category": "Safety Champion", "alignment": "strong", "rationale": "Should never be called." },
+          "specificity": { "score": 4, "reason": "Should never be called.", "suggested_improvement": null },
+          "content_flags": [],
+          "code_flag_assessments": [],
+          "suggested_citation": null,
+          "recommendation": "ready_for_panel"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "records.NOM-0001.status": "not_accepted",
+    "records.NOM-0001.eligibility": ["self-nomination"],
+    "records.NOM-0001.aiStatus": "not_run",
+    "notifications.0.status": "not_sent",
+    "decisions.0.ok": false,
+    "decisions.0.errors": ["already-final"]
+  }
+}

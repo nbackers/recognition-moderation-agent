@@ -1,0 +1,52 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Contoso Values Awards",
+      "wrap": true,
+      "size": "Small",
+      "isSubtle": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Someone in your team has been nominated",
+      "wrap": true,
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "Team member",
+          "value": "Alex Rivera"
+        },
+        {
+          "title": "Category",
+          "value": "Customer First"
+        },
+        {
+          "title": "Round",
+          "value": "Q4 2026"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "The nomination is with the moderation panel. What was written is shared only if it is approved and announced. Please keep this to yourself until then.",
+      "wrap": true,
+      "size": "Small",
+      "isSubtle": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "About the awards",
+      "url": "${{PROGRAMME_URL}}"
+    }
+  ]
+}

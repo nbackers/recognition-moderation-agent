@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "Contoso Values Awards",
+  "namespace": "contosoawards",
+  "description_for_human": "Check a nominee, submit a nomination and see the status of your nominations for the Contoso Values Awards.",
+  "description_for_model": "Contoso Values Awards nominations API. Use findNominee to confirm a nominee before drafting; it also says whether they can be nominated this round. Use submitNomination only after the user has confirmed the exact text, nominee and value. Use getMyNominations for the signed-in user's own nominations. Use getRoundSummary only when a moderator asks for a round summary; it returns aggregate counts and returns 403 for anyone not on the panel. Never send health, family, HR or customer personal details to this API.",
+  "functions": [
+    {
+      "name": "findNominee",
+      "description": "Find active Contoso employees by name and say whether each can be nominated in the current round (not the user, not on the moderation panel, active). Returns sign-in name, display name, team and site only.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.people",
+          "properties": {
+            "title": "$.displayName",
+            "subtitle": "$.team"
+          }
+        }
+      }
+    },
+    {
+      "name": "submitNomination",
+      "description": "Submit one nomination for the current round, as the signed-in user, with the text the user confirmed. Two moderators review it before anything is published.",
+      "capabilities": {
+        "confirmation": {
+          "type": "AdaptiveCard",
+          "title": "Submit this nomination?",
+          "body": "Nominee: **{{function.parameters.nomineeUpn}}**\n\nValue: **{{function.parameters.category}}**\n\n{{function.parameters.text}}\n\nTwo moderators will read it. Their manager is told they were nominated, without this text."
+        }
+      }
+    },
+    {
+      "name": "getMyNominations",
+      "description": "List the signed-in user's own nominations in the current round with status and, if returned, the moderators' reason.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.nominations",
+          "properties": {
+            "title": "$.nomineeDisplayName",
+            "subtitle": "$.status"
+          }
+        }
+      }
+    },
+    {
+      "name": "getRoundSummary",
+      "description": "Moderators only. Aggregate counts for the current round by value and team, and groups flagged by the fairness report. No individual nominations."
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "${{OAUTH_REFERENCE_ID}}"
+      },
+      "spec": {
+        "url": "openapi.yaml"
+      },
+      "run_for_functions": ["findNominee", "submitNomination", "getMyNominations", "getRoundSummary"]
+    }
+  ],
+  "legal_info_url": "https://github.com/nbackers/recognition-moderation-agent/blob/main/LICENSE",
+  "privacy_policy_url": "https://github.com/nbackers/recognition-moderation-agent/blob/main/docs/responsible-ai.md"
+}

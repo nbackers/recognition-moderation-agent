@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "nominee_upn",
+    "category",
+    "citation",
+    "source_nomination_ids"
+  ],
+  "properties": {
+    "nominee_upn": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Customer First",
+        "Safety Champion",
+        "Team Player",
+        "Innovation"
+      ]
+    },
+    "citation": {
+      "type": "string"
+    },
+    "source_nomination_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

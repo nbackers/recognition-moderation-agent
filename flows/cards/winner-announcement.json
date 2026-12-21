@@ -1,0 +1,50 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Contoso Values Awards · Q4 2026",
+      "wrap": true,
+      "size": "Small",
+      "isSubtle": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Customer First",
+      "wrap": true,
+      "weight": "Bolder",
+      "size": "Large",
+      "color": "Accent"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Alex Rivera",
+      "wrap": true,
+      "weight": "Bolder",
+      "size": "Medium",
+      "spacing": "None"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Customer Service · Harbour Store",
+      "wrap": true,
+      "isSubtle": true,
+      "spacing": "None"
+    },
+    {
+      "type": "TextBlock",
+      "text": "When a customer's school uniform order went missing days before term, Alex stayed back after her shift, found the parcel, booked a same-day courier and checked the next morning that it had arrived. The customer said it saved their week.",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Chosen by the moderation panel (2 moderators) from approved nominations.",
+      "wrap": true,
+      "size": "Small",
+      "isSubtle": true
+    }
+  ],
+  "actions": []
+}

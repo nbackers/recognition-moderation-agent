@@ -1,0 +1,50 @@
+name: Bug report
+description: A check, manifest or design does not do what the docs say
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach real nominations, real names, email addresses, tenant ids or secrets.**
+        Use Contoso and the fictional people in examples/directory.json.
+        If a check let something through that it should have stopped (a private detail published, a flag cleared, a decision made by one person), say so plainly. That is the most important kind of report.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what occurred instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - "CSV import and export (decodeCsvInput, importCsv, toCsv)"
+        - "Eligibility and duplicates (checkEligibility, intakeForm)"
+        - "Content floors and redaction (scanContent, redact, maskForModel)"
+        - "Injection fencing (fenceUntrusted)"
+        - "Agent output schemas and retry (parseAgentOutput, callWithRetry)"
+        - "Flag merge and routing (mergeFlags, routeNomination)"
+        - "Conflicts of interest (checkConflict)"
+        - "Decisions and winners (recordDecision, recordWinner)"
+        - "Public text and citations (checkPublicText, guardCitation, writeCitation)"
+        - "Outbound allow-list and publish gate (checkRecipients, prepareAnnouncement)"
+        - "Teams cards (cards.js)"
+        - "Fairness report (fairnessReport, roundSummary)"
+        - "Declarative agent manifests or instructions"
+        - "Copilot Studio, flow or Dataverse design"
+        - "Foundry agents or provision.py"
+        - "Demo, validator or CI"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Synthetic input that reproduces it
+      render: json
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      placeholder: "20.x"

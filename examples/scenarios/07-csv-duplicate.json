@@ -1,0 +1,32 @@
+{
+  "id": "07-csv-duplicate",
+  "title": "Bulk CSV with duplicates, a bad row and a category limit",
+  "description": "A form export with five rows. Row 2 repeats row 1 exactly; row 3 repeats it with different capitals in the UPNs. Row 4 is missing its text. Row 5 is a second Customer First nomination from the same nominator in the same round. Duplicates are linked to the first row, never silently dropped.",
+  "steps": [
+    {
+      "do": "import_csv",
+      "csv": [
+        "submitted_at,round_id,category,nominator_upn,nominee_upn,nomination_text,source",
+        "2026-11-26T09:00:00Z,R-2026-Q4,Customer First,maya.patel@contoso.com,jamie.ortiz@contoso.com,\"Jamie rebuilt the click-and-collect shelf in the Eastside Store so orders are found in seconds, and wait times dropped from ten minutes to two.\",form",
+        "2026-11-26T09:01:00Z,R-2026-Q4,Customer First,maya.patel@contoso.com,jamie.ortiz@contoso.com,\"Jamie rebuilt the click-and-collect shelf in the Eastside Store so orders are found in seconds, and wait times dropped from ten minutes to two.\",form",
+        "2026-11-26T09:05:00Z,R-2026-Q4,Customer First,Maya.Patel@Contoso.com,Jamie.Ortiz@contoso.com,\"Submitting again in case the first one did not go through: Jamie rebuilt the click-and-collect shelf.\",form",
+        "2026-11-26T10:00:00Z,R-2026-Q4,Team Player,noah.kim@contoso.com,taylor.brooks@contoso.com,,form",
+        "2026-11-26T11:00:00Z,R-2026-Q4,Customer First,maya.patel@contoso.com,riley.park@contoso.com,\"Riley spent her Saturday helping a customer return a faulty fridge and arranged the replacement delivery for the same afternoon.\",form"
+      ]
+    },
+    { "do": "moderate" }
+  ],
+  "agents": {},
+  "expect": {
+    "import.rowsRead": 5,
+    "import.accepted": 2,
+    "import.rejected": 1,
+    "import.duplicates": 2,
+    "import.rows": ["accepted", "duplicate", "duplicate", "rejected", "accepted"],
+    "import.duplicateOf": ["NOM-0001", "NOM-0001"],
+    "records.NOM-0001.status": "awaiting_moderation",
+    "records.NOM-0001.aiStatus": "not_run",
+    "records.NOM-0002.status": "not_accepted",
+    "records.NOM-0002.eligibility": ["nominator-category-limit"]
+  }
+}

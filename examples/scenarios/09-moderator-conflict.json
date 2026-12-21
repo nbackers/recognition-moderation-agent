@@ -1,0 +1,50 @@
+{
+  "id": "09-moderator-conflict",
+  "title": "Moderator conflicts of interest blocked",
+  "description": "Two nominations. Hana Sato is on the panel and in the same team as Alex Rivera, so she cannot decide on Alex's nomination. Leo Fischer nominated Zara Ahmed and also manages her, so he cannot decide on that one. Other panel members decide instead.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-11-28T09:00:00Z",
+        "category": "Customer First",
+        "nominatorUpn": "sam.taylor@contoso.com",
+        "nomineeUpn": "alex.rivera@contoso.com",
+        "text": "Alex set up a quiet hour on Tuesday evenings for customers who find the store overwhelming, and three families have told us it is the only time they can shop with their children."
+      }
+    },
+    {
+      "do": "submit",
+      "id": "NOM-0002",
+      "nomination": {
+        "submittedAt": "2026-11-28T09:30:00Z",
+        "category": "Safety Champion",
+        "nominatorUpn": "leo.fischer@contoso.com",
+        "nomineeUpn": "zara.ahmed@contoso.com",
+        "text": "Zara ran the October fire drill at Northside Distribution Centre and cut the evacuation time from nine minutes to four by redesigning the assembly point signs."
+      }
+    },
+    { "do": "moderate" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "hana.sato@contoso.com", "decision": "approve" },
+    { "do": "decide", "id": "NOM-0002", "moderator": "leo.fischer@contoso.com", "decision": "approve" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "mateo.silva@contoso.com", "decision": "approve" },
+    { "do": "decide", "id": "NOM-0002", "moderator": "hana.sato@contoso.com", "decision": "approve" },
+    { "do": "decide", "id": "NOM-0002", "moderator": "elena.rossi@contoso.com", "decision": "approve" },
+    { "do": "winner", "category": "Safety Champion", "nominee": "zara.ahmed@contoso.com", "moderators": ["leo.fischer@contoso.com", "elena.rossi@contoso.com"] }
+  ],
+  "agents": {},
+  "expect": {
+    "decisions.0.ok": false,
+    "decisions.0.errors": ["same-team-as-nominee"],
+    "decisions.1.ok": false,
+    "decisions.1.errors": ["moderator-is-nominator", "same-team-as-nominee", "manages-nominee"],
+    "decisions.2.ok": true,
+    "decisions.3.ok": true,
+    "records.NOM-0001.status": "approved",
+    "records.NOM-0002.status": "approved",
+    "winner.ok": false,
+    "winner.errors": ["same-team-as-nominee", "manages-nominee", "two-moderators-required"]
+  }
+}

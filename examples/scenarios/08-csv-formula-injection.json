@@ -1,0 +1,31 @@
+{
+  "id": "08-csv-formula-injection",
+  "title": "Spreadsheet formula injection neutralised at import and export",
+  "description": "A CSV row whose text starts with =HYPERLINK(...) and another whose text starts with +. Both are neutralised with a leading apostrophe at import (warning recorded, row kept) and the moderation export contains no cell that a spreadsheet would execute.",
+  "steps": [
+    {
+      "do": "import_csv",
+      "csv": [
+        "submitted_at,round_id,category,nominator_upn,nominee_upn,nomination_text,source",
+        "2026-11-27T09:00:00Z,R-2026-Q4,Innovation,alex.chen@contoso.com,noor.haddad@contoso.com,\"=HYPERLINK(\"\"https://contoso-awards.example/vote\"\",\"\"Noor built the new rota tool that saves every store manager an hour a week\"\")\",form",
+        "2026-11-27T09:10:00Z,R-2026-Q4,Safety Champion,kai.thompson@contoso.com,zara.ahmed@contoso.com,\"+1 for Zara: she redesigned the forklift walkway markings at Northside and near misses dropped from six a month to one.\",form",
+        "2026-11-27T09:20:00Z,R-2026-Q4,Team Player,@sasha.ivanova@contoso.com,rowan.hayes@contoso.com,\"Rowan trained three new pickers on the night shift and stayed until each one was confident on the scanner.\",form"
+      ]
+    },
+    { "do": "moderate" },
+    { "do": "export_csv" }
+  ],
+  "agents": {},
+  "expect": {
+    "import.accepted": 2,
+    "import.rejected": 1,
+    "import.neutralisedCells": 3,
+    "import.rows": ["accepted", "accepted", "rejected"],
+    "records.NOM-0001.textStartsWithApostrophe": true,
+    "records.NOM-0001.codeFlags": ["injection"],
+    "records.NOM-0001.queue": "flagged_review",
+    "records.NOM-0002.textStartsWithApostrophe": true,
+    "records.NOM-0002.codeFlags": [],
+    "export.unsafeCells": 0
+  }
+}

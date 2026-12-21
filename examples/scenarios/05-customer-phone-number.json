@@ -1,0 +1,47 @@
+{
+  "id": "05-customer-phone-number",
+  "title": "Customer phone number, name and address in the text",
+  "description": "A Customer First nomination that names the customer and includes their mobile number and street address. Code flags all three. The model never sees them (masked before the call), and the public preview is redacted.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-11-24T09:05:00Z",
+        "category": "Customer First",
+        "nominatorUpn": "sam.taylor@contoso.com",
+        "nomineeUpn": "casey.nguyen@contoso.com",
+        "text": "Casey spent forty minutes on the phone with Mrs Jones (0412 345 678), whose delivery had gone to the wrong address, and then drove the parcel to 42 Harbour Street herself on her lunch break."
+      }
+    },
+    { "do": "moderate" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve", "acknowledge": "all" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "mateo.silva@contoso.com", "decision": "approve", "acknowledge": "all" }
+  ],
+  "agents": {
+    "moderationAnalyst": {
+      "NOM-0001": [
+        {
+          "nomination_id": "NOM-0001",
+          "value_alignment": { "category": "Customer First", "alignment": "strong", "rationale": "Stayed with a customer problem and delivered the parcel personally." },
+          "specificity": { "score": 5, "reason": "Clear situation, actions and effort.", "suggested_improvement": null },
+          "content_flags": [],
+          "code_flag_assessments": [
+            { "flag_id": "F1", "agrees": true, "note": "Customer named." },
+            { "flag_id": "F2", "agrees": true, "note": "Customer contact detail." },
+            { "flag_id": "F3", "agrees": true, "note": "Customer address." }
+          ],
+          "suggested_citation": "Casey spent forty minutes helping a customer whose delivery had gone astray, then delivered the parcel herself on her lunch break.",
+          "recommendation": "needs_attention"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "records.NOM-0001.codeFlags": ["customer_pii", "customer_pii", "customer_pii"],
+    "records.NOM-0001.customerDetailSentToModel": false,
+    "records.NOM-0001.publicPreview": "Casey spent forty minutes on the phone with [removed] ([removed]), whose delivery had gone to the wrong address, and then drove the parcel to [removed] herself on her lunch break.",
+    "records.NOM-0001.suggestedCitation": "passed",
+    "records.NOM-0001.status": "approved"
+  }
+}

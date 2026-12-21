@@ -1,0 +1,51 @@
+# Microsoft 365 Agents Toolkit project file (minimal).
+# Verify against your Agents Toolkit version: action names, inputs and the schema version below
+# change between releases. This file has not been run.
+# yaml-language-server: $schema=https://aka.ms/m365-agents-toolkits/v1.8/yaml.schema.json
+version: v1.8
+
+environmentFolderPath: ./env
+
+provision:
+  - uses: teamsApp/create
+    with:
+      name: recognition-assistant${{APP_NAME_SUFFIX}}
+    writeToEnvironmentFile:
+      teamsAppId: TEAMS_APP_ID
+
+  # Registers Microsoft Entra SSO for the nominations API and writes the reference id used in
+  # ai-plugin.json. No client secret: the API is called on behalf of the signed-in user.
+  - uses: oauth/register
+    with:
+      name: recognitionApiEntraSso
+      flow: authorizationCode
+      appId: ${{AWARDS_API_CLIENT_ID}}
+      apiSpecPath: ./appPackage/openapi.yaml
+      identityProvider: MicrosoftEntra
+    writeToEnvironmentFile:
+      configurationId: OAUTH_REFERENCE_ID
+
+  - uses: teamsApp/validateManifest
+    with:
+      manifestPath: ./appPackage/manifest.json
+
+  - uses: teamsApp/zipAppPackage
+    with:
+      manifestPath: ./appPackage/manifest.json
+      outputZipPath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+      outputFolder: ./appPackage/build
+
+  - uses: teamsApp/validateAppPackage
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+
+  - uses: teamsApp/update
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+
+  - uses: teamsApp/extendToM365
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+    writeToEnvironmentFile:
+      titleId: M365_TITLE_ID
+      appId: M365_APP_ID

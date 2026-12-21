@@ -1,0 +1,45 @@
+{
+  "id": "02-vague-nomination",
+  "title": "Vague nomination returned with a suggestion",
+  "description": "A short, generic nomination. The code marks it short; the model scores specificity 1 and suggests what to add. Moderators return it; the nominator gets the reason and the suggestion. Nothing is auto-rejected.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-11-21T08:00:00Z",
+        "category": "Team Player",
+        "nominatorUpn": "casey.nguyen@contoso.com",
+        "nomineeUpn": "sam.taylor@contoso.com",
+        "text": "Sam is always great to work with. Thanks Sam!"
+      }
+    },
+    { "do": "moderate" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "return", "reason": "Please add one specific example of what Sam did and the difference it made." },
+    { "do": "decide", "id": "NOM-0001", "moderator": "mateo.silva@contoso.com", "decision": "return", "reason": "Please add one specific example of what Sam did and the difference it made." }
+  ],
+  "agents": {
+    "moderationAnalyst": {
+      "NOM-0001": [
+        {
+          "nomination_id": "NOM-0001",
+          "value_alignment": { "category": "Team Player", "alignment": "weak", "rationale": "Positive, but no action or outcome is described, so the link to Team Player is not shown." },
+          "specificity": { "score": 1, "reason": "No example, time, action or outcome.", "suggested_improvement": "Add one example: what did Sam do, when, and what difference did it make to the team or to a customer?" },
+          "content_flags": [],
+          "code_flag_assessments": [],
+          "suggested_citation": null,
+          "recommendation": "suggest_return_to_nominator"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "records.NOM-0001.quality": ["short-nomination"],
+    "records.NOM-0001.specificity": 1,
+    "records.NOM-0001.recommendation": "suggest_return_to_nominator",
+    "records.NOM-0001.nominatorSuggestion": true,
+    "records.NOM-0001.queue": "standard_review",
+    "records.NOM-0001.status": "returned_to_nominator",
+    "feedback.0.status": "ready_to_send"
+  }
+}

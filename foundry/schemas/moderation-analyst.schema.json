@@ -1,0 +1,143 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "nomination_id",
+    "value_alignment",
+    "specificity",
+    "content_flags",
+    "code_flag_assessments",
+    "suggested_citation",
+    "recommendation"
+  ],
+  "properties": {
+    "nomination_id": {
+      "type": "string"
+    },
+    "value_alignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "alignment",
+        "rationale"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "Customer First",
+            "Safety Champion",
+            "Team Player",
+            "Innovation"
+          ]
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "partial",
+            "weak",
+            "none"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "specificity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "reason",
+        "suggested_improvement"
+      ],
+      "properties": {
+        "score": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "suggested_improvement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "content_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "quote",
+          "reason"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "health",
+              "personal",
+              "hr",
+              "customer_pii",
+              "profanity",
+              "inappropriate",
+              "colleague_complaint",
+              "injection"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "code_flag_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "flag_id",
+          "agrees",
+          "note"
+        ],
+        "properties": {
+          "flag_id": {
+            "type": "string"
+          },
+          "agrees": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "suggested_citation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": [
+        "ready_for_panel",
+        "needs_attention",
+        "suggest_return_to_nominator"
+      ]
+    }
+  }
+}

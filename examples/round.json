@@ -1,0 +1,13 @@
+{
+  "id": "R-2026-Q4",
+  "name": "Q4 2026",
+  "programme": "Contoso Values Awards",
+  "opensAt": "2026-11-01T00:00:00.000Z",
+  "closesAt": "2026-12-18T23:59:59.000Z",
+  "panel": [
+    "elena.rossi@contoso.com",
+    "mateo.silva@contoso.com",
+    "hana.sato@contoso.com",
+    "leo.fischer@contoso.com"
+  ]
+}

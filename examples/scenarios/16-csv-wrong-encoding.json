@@ -1,0 +1,22 @@
+{
+  "id": "16-csv-wrong-encoding",
+  "title": "CSV saved as UTF-16 rejected as a file",
+  "description": "A spreadsheet export saved as UTF-16 instead of UTF-8. The import refuses the file with a clear reason instead of reading garbled text into nomination records. Nothing reaches moderation.",
+  "steps": [
+    {
+      "do": "import_csv",
+      "encoding": "utf16le",
+      "csv": [
+        "submitted_at,round_id,category,nominator_upn,nominee_upn,nomination_text,source",
+        "2026-12-05T09:00:00Z,R-2026-Q4,Team Player,riley.park@contoso.com,maya.patel@contoso.com,\"Maya organised the store's food bank drive and collected more than four hundred items in a week.\",form"
+      ]
+    },
+    { "do": "moderate" }
+  ],
+  "agents": {},
+  "expect": {
+    "import.fileErrors": ["unsupported-encoding"],
+    "import.accepted": 0,
+    "records": {}
+  }
+}

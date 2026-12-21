@@ -1,0 +1,60 @@
+{
+  "id": "15-citation-writer-unapproved-source",
+  "title": "Citation Writer invents detail and cites an unapproved nomination",
+  "description": "Two nominations for the same person: one approved, one still awaiting moderation with a health flag. The first draft cites the unapproved nomination and leaks the flagged detail (planted fault). The guard rejects it, the errors are fed back, and the second draft uses the approved nomination only and passes.",
+  "steps": [
+    {
+      "do": "submit",
+      "id": "NOM-0001",
+      "nomination": {
+        "submittedAt": "2026-12-04T09:00:00Z",
+        "category": "Customer First",
+        "nominatorUpn": "jordan.lee@contoso.com",
+        "nomineeUpn": "casey.nguyen@contoso.com",
+        "text": "Casey rewrote the Harbour Store returns guide in plain English with pictures, and complaints about returns dropped by half over the next month."
+      }
+    },
+    {
+      "do": "submit",
+      "id": "NOM-0002",
+      "nomination": {
+        "submittedAt": "2026-12-04T09:30:00Z",
+        "category": "Customer First",
+        "nominatorUpn": "alex.rivera@contoso.com",
+        "nomineeUpn": "casey.nguyen@contoso.com",
+        "text": "Casey kept the customer service desk open through Black Friday even with her back injury, and handled more than eighty customer queries in one day."
+      }
+    },
+    { "do": "moderate" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "elena.rossi@contoso.com", "decision": "approve" },
+    { "do": "decide", "id": "NOM-0001", "moderator": "mateo.silva@contoso.com", "decision": "approve" },
+    { "do": "winner", "category": "Customer First", "nominee": "casey.nguyen@contoso.com", "moderators": ["elena.rossi@contoso.com", "mateo.silva@contoso.com"] },
+    { "do": "citation" },
+    { "do": "announce", "recipients": [{ "type": "teamsChannel", "channel": "contoso-values-awards/announcements" }, "casey.nguyen@contoso.com"] }
+  ],
+  "agents": {
+    "citationWriter": [
+      {
+        "nominee_upn": "casey.nguyen@contoso.com",
+        "category": "Customer First",
+        "citation": "Casey kept the desk open through Black Friday despite her back injury, and her new returns guide halved complaints. Customers and colleagues love her.",
+        "source_nomination_ids": ["NOM-0001", "NOM-0002"]
+      },
+      {
+        "nominee_upn": "casey.nguyen@contoso.com",
+        "category": "Customer First",
+        "citation": "Casey rewrote the Harbour Store returns guide in plain English with pictures, and complaints about returns dropped by half the following month.",
+        "source_nomination_ids": ["NOM-0001"]
+      }
+    ]
+  },
+  "expect": {
+    "records.NOM-0002.codeFlags": ["health"],
+    "records.NOM-0002.status": "awaiting_moderation",
+    "winner.ok": true,
+    "citation.status": "passed",
+    "citation.attempts": 2,
+    "citation.firstAttemptErrors": ["unapproved-source", "contains-flagged-text", "content-floor:health"],
+    "announcement.status": "ready_to_send"
+  }
+}

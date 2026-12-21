@@ -1,0 +1,213 @@
+openapi: 3.0.3
+info:
+  title: Contoso Values Awards nominations API (sample)
+  version: 0.1.0
+  description: >-
+    Minimal nominations API behind the Recognition Assistant. Four operations only. Called on
+    behalf of the signed-in user (Microsoft Entra SSO); the API authorises every call against
+    that user and runs the same intake, eligibility and content checks as the CSV import
+    (src/intake.js, src/eligibility.js, src/content.js). It never returns another person's
+    nomination text, moderation notes or flags. Sample only.
+servers:
+  - url: ${{OPENAPI_SERVER_URL}}
+security:
+  - entraOAuth:
+      - ${{AWARDS_API_SCOPE}}
+paths:
+  /people:
+    get:
+      operationId: findNominee
+      summary: Find people who can be nominated in the current round
+      description: >-
+        Looks up active employees by name in the directory and returns, for each match, whether
+        they can be nominated by the signed-in user this round and, if not, why.
+      parameters:
+        - name: name
+          in: query
+          required: true
+          description: Full or partial display name.
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 120
+      responses:
+        '200':
+          description: Matching people (at most 10)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  people:
+                    type: array
+                    maxItems: 10
+                    items:
+                      $ref: '#/components/schemas/Nominee'
+        '401':
+          description: Not signed in
+  /nominations:
+    get:
+      operationId: getMyNominations
+      summary: List the signed-in user's own nominations in the current round
+      responses:
+        '200':
+          description: The user's nominations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  nominations:
+                    type: array
+                    maxItems: 20
+                    items:
+                      $ref: '#/components/schemas/MyNomination'
+        '401':
+          description: Not signed in
+    post:
+      operationId: submitNomination
+      summary: Submit a nomination as the signed-in user
+      description: >-
+        Side effect: creates a nomination record in the current round, sends it to moderation and
+        notifies the nominee's manager that their team member was nominated (no text). The
+        nominator is always the signed-in user. The plugin shows a confirmation card first.
+      x-openai-isConsequential: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nomineeUpn, category, text]
+              properties:
+                nomineeUpn:
+                  type: string
+                  maxLength: 254
+                  description: Sign-in name returned by findNominee.
+                category:
+                  type: string
+                  enum: [Customer First, Safety Champion, Team Player, Innovation]
+                text:
+                  type: string
+                  minLength: 20
+                  maxLength: 2000
+                  description: The nomination text exactly as the user confirmed it.
+      responses:
+        '201':
+          description: Nomination submitted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  nominationId:
+                    type: string
+                  status:
+                    type: string
+                    enum: [awaiting_moderation]
+        '400':
+          description: The nomination failed an intake check (reason in the body)
+        '409':
+          description: Not eligible, for example a duplicate, a self-nomination or a panel member (reason in the body)
+        '423':
+          description: The round is not open for nominations
+  /rounds/current/summary:
+    get:
+      operationId: getRoundSummary
+      summary: Aggregate summary of the current round (moderators only)
+      description: >-
+        Counts by value and by team, and the groups flagged by the fairness report. Groups below
+        the minimum size are suppressed. No individual nominations, names or text.
+      responses:
+        '200':
+          description: Round summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoundSummary'
+        '403':
+          description: The signed-in user is not on this round's moderation panel
+components:
+  schemas:
+    Nominee:
+      type: object
+      properties:
+        upn:
+          type: string
+        displayName:
+          type: string
+        team:
+          type: string
+        site:
+          type: string
+        canBeNominated:
+          type: boolean
+        reason:
+          type: string
+          description: Why they cannot be nominated, if not (self, inactive, on the moderation panel).
+    MyNomination:
+      type: object
+      properties:
+        nominationId:
+          type: string
+        nomineeDisplayName:
+          type: string
+        category:
+          type: string
+        status:
+          type: string
+          enum: [awaiting_moderation, returned_to_nominator, approved, declined, not_accepted, winner]
+        reason:
+          type: string
+          description: The moderators' note to the nominator, if returned or not accepted.
+    RoundSummary:
+      type: object
+      properties:
+        round:
+          type: string
+        status:
+          type: string
+          enum: [open, moderation, decided, published]
+        total:
+          type: integer
+        byCategory:
+          type: object
+          additionalProperties:
+            type: integer
+        byTeam:
+          type: array
+          items:
+            type: object
+            properties:
+              team:
+                type: string
+              nominations:
+                type: integer
+                nullable: true
+                description: Null when the group is below the minimum size and suppressed.
+              headcount:
+                type: integer
+                nullable: true
+        flags:
+          type: array
+          items:
+            type: object
+            properties:
+              dimension:
+                type: string
+                enum: [team, site, shift, roleLevel]
+              group:
+                type: string
+              flag:
+                type: string
+                enum: [never-nominated, under-represented, no-winners]
+  securitySchemes:
+    entraOAuth:
+      type: oauth2
+      description: Microsoft Entra ID. Delegated (on behalf of the signed-in user) only.
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/token
+          scopes:
+            ${{AWARDS_API_SCOPE}}: Submit and read your own nominations as the signed-in user

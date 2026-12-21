@@ -1,0 +1,61 @@
+{
+  "round": "R-2026-Q4",
+  "note": "Synthetic aggregate for a whole round at Contoso, used by the fairness report and the #fairness demo view. Counts by group only; there are no individual rows and no sensitive attributes.",
+  "headcount": {
+    "team": {
+      "Customer Service": 240,
+      "Store Operations": 320,
+      "Warehouse": 260,
+      "Delivery": 110,
+      "Technology": 60,
+      "People": 25,
+      "Finance": 30,
+      "Safety": 18,
+      "Legal": 4
+    },
+    "site": {
+      "Head Office": 140,
+      "Harbour Store": 300,
+      "Eastside Store": 239,
+      "Northside Distribution Centre": 388
+    },
+    "shift": {
+      "Day": 640,
+      "Evening": 247,
+      "Night": 180
+    },
+    "roleLevel": {
+      "Team member": 820,
+      "Team leader": 150,
+      "Manager": 80,
+      "Senior leader": 17
+    }
+  },
+  "groups": [
+    { "team": "Customer Service", "site": "Harbour Store", "shift": "Day", "roleLevel": "Team member", "category": "Customer First", "approved": 14, "returned": 5, "declined": 2, "notAccepted": 2, "winners": 1 },
+    { "team": "Customer Service", "site": "Harbour Store", "shift": "Day", "roleLevel": "Team leader", "category": "Team Player", "approved": 5, "returned": 2, "declined": 1, "notAccepted": 0, "winners": 0 },
+    { "team": "Customer Service", "site": "Harbour Store", "shift": "Evening", "roleLevel": "Team member", "category": "Customer First", "approved": 4, "returned": 2, "declined": 0, "notAccepted": 0, "winners": 1 },
+    { "team": "Customer Service", "site": "Harbour Store", "shift": "Day", "roleLevel": "Team member", "category": "Innovation", "approved": 3, "returned": 1, "declined": 1, "notAccepted": 0, "winners": 0 },
+    { "team": "Customer Service", "site": "Eastside Store", "shift": "Day", "roleLevel": "Team member", "category": "Customer First", "approved": 6, "returned": 3, "declined": 1, "notAccepted": 0, "winners": 0 },
+    { "team": "Customer Service", "site": "Eastside Store", "shift": "Evening", "roleLevel": "Team leader", "category": "Team Player", "approved": 1, "returned": 1, "declined": 0, "notAccepted": 0, "winners": 0 },
+    { "team": "Store Operations", "site": "Eastside Store", "shift": "Day", "roleLevel": "Team member", "category": "Team Player", "approved": 12, "returned": 4, "declined": 2, "notAccepted": 1, "winners": 1 },
+    { "team": "Store Operations", "site": "Eastside Store", "shift": "Day", "roleLevel": "Team member", "category": "Customer First", "approved": 7, "returned": 2, "declined": 1, "notAccepted": 0, "winners": 0 },
+    { "team": "Store Operations", "site": "Eastside Store", "shift": "Day", "roleLevel": "Team leader", "category": "Safety Champion", "approved": 4, "returned": 1, "declined": 1, "notAccepted": 0, "winners": 1 },
+    { "team": "Store Operations", "site": "Eastside Store", "shift": "Evening", "roleLevel": "Team member", "category": "Team Player", "approved": 3, "returned": 1, "declined": 1, "notAccepted": 0, "winners": 0 },
+    { "team": "Store Operations", "site": "Eastside Store", "shift": "Day", "roleLevel": "Manager", "category": "Innovation", "approved": 3, "returned": 1, "declined": 0, "notAccepted": 0, "winners": 1 },
+    { "team": "Store Operations", "site": "Eastside Store", "shift": "Night", "roleLevel": "Team member", "category": "Safety Champion", "approved": 2, "returned": 1, "declined": 0, "notAccepted": 0, "winners": 0 },
+    { "team": "Store Operations", "site": "Eastside Store", "shift": "Day", "roleLevel": "Senior leader", "category": "Team Player", "approved": 2, "returned": 0, "declined": 0, "notAccepted": 0, "winners": 0 },
+    { "team": "Warehouse", "site": "Northside Distribution Centre", "shift": "Day", "roleLevel": "Team member", "category": "Safety Champion", "approved": 5, "returned": 2, "declined": 1, "notAccepted": 1, "winners": 0 },
+    { "team": "Warehouse", "site": "Northside Distribution Centre", "shift": "Night", "roleLevel": "Team member", "category": "Team Player", "approved": 2, "returned": 1, "declined": 1, "notAccepted": 0, "winners": 0 },
+    { "team": "Warehouse", "site": "Northside Distribution Centre", "shift": "Night", "roleLevel": "Team leader", "category": "Safety Champion", "approved": 1, "returned": 1, "declined": 0, "notAccepted": 0, "winners": 0 },
+    { "team": "Warehouse", "site": "Northside Distribution Centre", "shift": "Day", "roleLevel": "Team leader", "category": "Team Player", "approved": 2, "returned": 1, "declined": 1, "notAccepted": 0, "winners": 1 },
+    { "team": "Technology", "site": "Head Office", "shift": "Day", "roleLevel": "Team member", "category": "Innovation", "approved": 7, "returned": 2, "declined": 1, "notAccepted": 1, "winners": 1 },
+    { "team": "Technology", "site": "Head Office", "shift": "Day", "roleLevel": "Manager", "category": "Innovation", "approved": 2, "returned": 1, "declined": 1, "notAccepted": 0, "winners": 0 },
+    { "team": "People", "site": "Head Office", "shift": "Day", "roleLevel": "Manager", "category": "Team Player", "approved": 3, "returned": 1, "declined": 0, "notAccepted": 0, "winners": 0 },
+    { "team": "People", "site": "Head Office", "shift": "Day", "roleLevel": "Team leader", "category": "Customer First", "approved": 2, "returned": 1, "declined": 1, "notAccepted": 0, "winners": 0 },
+    { "team": "Finance", "site": "Head Office", "shift": "Day", "roleLevel": "Manager", "category": "Team Player", "approved": 2, "returned": 1, "declined": 1, "notAccepted": 0, "winners": 0 },
+    { "team": "Finance", "site": "Head Office", "shift": "Day", "roleLevel": "Senior leader", "category": "Innovation", "approved": 1, "returned": 1, "declined": 0, "notAccepted": 0, "winners": 0 },
+    { "team": "Safety", "site": "Northside Distribution Centre", "shift": "Day", "roleLevel": "Team member", "category": "Safety Champion", "approved": 5, "returned": 1, "declined": 1, "notAccepted": 0, "winners": 1 },
+    { "team": "Safety", "site": "Northside Distribution Centre", "shift": "Day", "roleLevel": "Manager", "category": "Safety Champion", "approved": 2, "returned": 1, "declined": 0, "notAccepted": 0, "winners": 0 }
+  ]
+}

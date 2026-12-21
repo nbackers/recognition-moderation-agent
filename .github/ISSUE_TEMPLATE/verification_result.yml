@@ -1,0 +1,62 @@
+name: Verification result
+description: Report how the agents and flows behaved in a demo tenant
+labels: [verification]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nothing in this repo has been run against a live tenant. Measured results from a demo tenant are the most useful contribution.
+        Describe what happened, not the content. **No real nominations, no real names, no tenant ids and no screenshots of real data.**
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which surface?
+      options:
+        - "Microsoft 365 Copilot declarative agent (Recognition Assistant)"
+        - "Copilot Studio agent (Recognition Coordinator)"
+        - "Copilot Studio agent flow (CSV import)"
+        - "Foundry agent (Moderation Analyst)"
+        - "Foundry agent (Citation Writer)"
+        - "Teams Adaptive Cards"
+    validations:
+      required: true
+  - type: textarea
+    id: action
+    attributes:
+      label: What did you do?
+      description: For example, "Asked the Recognition Assistant to nominate Alex for Customer First" or "Ran provision.py --invoke against a synthetic nomination".
+    validations:
+      required: true
+  - type: textarea
+    id: returned
+    attributes:
+      label: What did the agent or flow return?
+      description: Describe the shape (fields, flags, scores, status), not the nomination text.
+    validations:
+      required: true
+  - type: dropdown
+    id: schema
+    attributes:
+      label: Did the reply match the schema?
+      options:
+        - "Yes, first time"
+        - "Yes, after one retry"
+        - "No, it stopped after two attempts"
+        - "Not applicable"
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Did any check fire, or fail to fire, when it should have?
+      description: Content floor, model-added flag, flag kept after disagreement, injection fence, conflict check, public-text guard, allow-list hold, publish gate.
+  - type: textarea
+    id: product
+    attributes:
+      label: Product details that differed from the docs
+      description: Capability names, schema versions, model or agent versions, settings. Include the date you tested.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Tenant setup
+      description: Demo or developer tenant, Foundry region and guardrail policy, Content Safety on or off, DLP and Managed Environment settings, authentication setting. No tenant ids.

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.5/schema.json",
+  "version": "v1.5",
+  "name": "Recognition Assistant",
+  "description": "Helps Contoso employees nominate a colleague for the Contoso Values Awards: finds the right person, helps make the nomination specific and linked to a value, keeps private details out, and submits after the nominator confirms. Gives moderators an aggregate summary of a round. It does not moderate, approve or choose winners; people do.",
+  "instructions": "$[file('instructions.md')]",
+  "capabilities": [
+    { "name": "People" }
+  ],
+  "conversation_starters": [
+    {
+      "title": "Nominate a colleague",
+      "text": "I want to nominate someone for a Contoso Values Award."
+    },
+    {
+      "title": "Make it specific",
+      "text": "Help me make this nomination more specific: Sam is always great to work with."
+    },
+    {
+      "title": "Which value fits?",
+      "text": "Which value fits best? Alex stayed late to help a customer find a lost order."
+    },
+    {
+      "title": "My nominations",
+      "text": "What happened to the nominations I submitted this round?"
+    },
+    {
+      "title": "Round summary (moderators)",
+      "text": "Summarise this round's nominations by value and team."
+    }
+  ],
+  "actions": [
+    {
+      "id": "recognitionApi",
+      "file": "ai-plugin.json"
+    }
+  ],
+  "behavior_overrides": {
+    "special_instructions": {
+      "discourage_model_knowledge": true
+    }
+  },
+  "disclaimer": {
+    "text": "The assistant helps you write a nomination; it does not judge it. Every nomination is read by two moderators. Do not include health, family, HR or customer details."
+  }
+}

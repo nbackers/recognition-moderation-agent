@@ -1,0 +1,57 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "New nomination to moderate",
+      "wrap": true,
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "Nomination",
+          "value": "NOM-0301"
+        },
+        {
+          "title": "Nominee team",
+          "value": "Customer Service"
+        },
+        {
+          "title": "Category",
+          "value": "Team Player"
+        },
+        {
+          "title": "Queue",
+          "value": "Flagged review"
+        },
+        {
+          "title": "Flags",
+          "value": "2 (health)"
+        },
+        {
+          "title": "AI reading",
+          "value": "Available"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Open the moderation queue to read the nomination. The text is not shown in chat.",
+      "wrap": true,
+      "size": "Small",
+      "isSubtle": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open in moderation queue",
+      "url": "${{MODERATION_QUEUE_URL}}#NOM-0301"
+    }
+  ]
+}
